@@ -194,6 +194,7 @@
       margin: 0 auto;
       perspective: 900px;
       cursor: pointer;
+      animation: broken-screen-soft 7s infinite;
     }
 
     .card-inner {
@@ -220,7 +221,6 @@
       backface-visibility: hidden;
       font-size: 16px;
       line-height: 1.35;
-      animation: broken-screen-soft 7s infinite;
     }
 
     .card-front {
@@ -690,6 +690,10 @@
         if (matchedPairs === 6) {
           const finalButton = document.getElementById("finalButton");
           finalButton.classList.remove("hidden");
+
+          setTimeout(() => {
+            finalButton.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 300);
         }
       } else {
         selectedLeft.classList.remove("selected");
