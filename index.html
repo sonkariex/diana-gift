@@ -12,182 +12,40 @@
     body {
       margin: 0;
       min-height: 100vh;
-      color: #e8e8e8;
-      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       padding: 40px 18px 80px;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       text-align: center;
       overflow-x: hidden;
-      background-color: #05050a;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, 0.10), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(170, 255, 0, 0.07), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(120, 120, 150, 0.10), transparent 55%),
-        radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.6px),
-        radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.5px),
-        radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1.4px);
-      background-size:
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        180px 180px,
-        260px 260px,
-        340px 340px;
-      background-position:
-        0 0,
-        0 0,
-        0 0,
-        0 0,
-        40px 60px,
-        80px 20px;
-      animation: sky-move 60s linear infinite;
-      cursor: crosshair;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.05), transparent 40%),
-        radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.04), transparent 45%);
-      mix-blend-mode: screen;
-      animation: fog-move 35s ease-in-out infinite alternate;
-    }
-
-    .stars {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.5px),
-        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
-      background-size:
-        220px 220px,
-        320px 320px;
-      animation: stars-twinkle 4s ease-in-out infinite alternate;
-    }
-
-    .noise {
-      position: fixed;
-      inset: -50%;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.32;
-      background-image:
-        repeating-conic-gradient(
-          #ffffff 0% 0.0001%,
-          transparent 0.0002% 0.03%
-        );
-      background-size: 3px 3px;
-      animation: noise-move 0.08s steps(4) infinite;
-      mix-blend-mode: screen;
-    }
-
-    .scanlines {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          rgba(255, 255, 255, 0.08) 0px,
-          rgba(255, 255, 255, 0.08) 1px,
-          transparent 1px,
-          transparent 4px
-        );
-      animation: scan-move 0.25s linear infinite;
-    }
-
-    .flash {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(255, 47, 143, 0.25) 45%,
-          transparent 55%,
-          rgba(182, 255, 92, 0.2) 60%,
-          transparent 100%
-        );
-      opacity: 0;
-      animation: flash 0.18s steps(2) infinite;
     }
 
     h1,
     h2 {
       text-transform: uppercase;
       letter-spacing: 3px;
-      position: relative;
-      z-index: 5;
+      color: #ffffff;
     }
 
     h1 {
       margin: 20px 0 12px;
       font-size: 36px;
-      color: #ffffff;
     }
 
     h2 {
       margin: 45px 0 16px;
       font-size: 17px;
-      color: #b6ff5c;
     }
 
     p {
-      position: relative;
-      z-index: 5;
       max-width: 420px;
       margin: 0 auto;
       font-size: 15px;
       line-height: 1.35;
-      color: #cfcfcf;
-    }
-
-    .glitch {
-      position: relative;
-      display: inline-block;
-      font-weight: 900;
-      text-transform: uppercase;
       color: #ffffff;
-      animation: base-shake 0.12s steps(2) infinite;
-    }
-
-    .glitch::before,
-    .glitch::after {
-      content: attr(data-text);
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      pointer-events: none;
-    }
-
-    .glitch::before {
-      color: #ff2f8f;
-      text-shadow: 0 0 12px #ff2f8f;
-      animation:
-        slice-a 0.16s steps(3) infinite,
-        shift-a 0.09s steps(2) infinite;
-    }
-
-    .glitch::after {
-      color: #b6ff5c;
-      text-shadow: 0 0 12px #b6ff5c;
-      animation:
-        slice-b 0.13s steps(3) infinite,
-        shift-b 0.07s steps(2) infinite;
     }
 
     .section {
-      position: relative;
-      z-index: 5;
       opacity: 0;
       transform: translateY(22px);
       transition: opacity 0.7s ease, transform 0.7s ease;
@@ -198,33 +56,23 @@
       transform: translateY(0);
     }
 
+    .hidden {
+      display: none;
+    }
+
     .start-button,
     .sound-button {
-      position: relative;
-      z-index: 5;
       margin-top: 26px;
       padding: 18px 36px;
       font-family: inherit;
       font-size: 17px;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #ff2f8f;
-      background: rgba(10, 10, 13, 0.75);
-      border: 3px solid rgba(255, 47, 143, 0.75);
-      border-radius: 26px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .start-button:hover,
-    .sound-button:hover {
       color: #ffffff;
-      background: rgba(255, 47, 143, 0.12);
-      box-shadow: 0 0 24px rgba(255, 47, 143, 0.45);
-    }
-
-    .hidden {
-      display: none;
+      background: #000000;
+      border: 2px solid #ffffff;
+      border-radius: 0;
+      cursor: pointer;
     }
 
     .photos {
@@ -239,10 +87,6 @@
       max-width: 350px;
       margin: 0 auto;
       display: block;
-      border-radius: 24px;
-      border: 3px solid rgba(255, 47, 143, 0.4);
-      filter: grayscale(25%) contrast(110%) brightness(0.95);
-      box-shadow: 0 0 28px rgba(255, 0, 128, 0.16);
     }
 
     .cards {
@@ -281,27 +125,26 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      border-radius: 24px;
-      backface-visibility: hidden;
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
       font-size: 16px;
       line-height: 1.35;
-    }
-
-    .card-front {
-      background: rgba(255, 255, 255, 0.035);
-      border: 3px solid rgba(182, 255, 92, 0.55);
-      color: #d8ff9e;
+      backface-visibility: hidden;
     }
 
     .card-back {
-      background: rgba(255, 0, 128, 0.08);
-      border: 3px solid rgba(255, 47, 143, 0.65);
-      color: #ffd6e8;
       transform: rotateY(180deg);
     }
 
     .game {
       margin-top: 55px;
+    }
+
+    .game-counter {
+      margin-top: 20px;
+      font-size: 15px;
+      color: #ffffff;
     }
 
     .game-board {
@@ -324,320 +167,58 @@
       font-family: inherit;
       font-size: 16px;
       line-height: 1.25;
-      color: #d8d8d8;
-      background: rgba(255, 255, 255, 0.03);
-      border: 3px solid rgba(255, 255, 255, 0.16);
-      border-radius: 22px;
+      color: #ffffff;
+      background: #000000;
+      border: 2px solid #ffffff;
+      border-radius: 0;
       cursor: pointer;
-      transition: 0.25s;
     }
 
     .game-button.selected {
-      color: #ffffff;
-      border-color: #b6ff5c;
-      box-shadow: 0 0 20px rgba(182, 255, 92, 0.35);
+      border-style: dashed;
+      border-width: 3px;
     }
 
     .game-button.matched {
-      color: #ffd6e8;
-      border-color: #ff2f8f;
-      background: rgba(255, 0, 128, 0.09);
-      box-shadow: 0 0 22px rgba(255, 47, 143, 0.35);
+      color: #000000;
+      background: #ffffff;
       pointer-events: none;
-    }
-
-    .game-counter {
-      margin-top: 20px;
-      font-size: 15px;
-      color: #b6ff5c;
     }
 
     .sound {
       margin-top: 40px;
     }
 
-    .final {
-      margin-top: 55px;
-    }
-
     .final-text {
       margin-top: 14px;
       font-size: 16px;
-      color: #f2f2f2;
     }
 
     .telegram {
       display: inline-block;
       margin-top: 22px;
       padding: 18px 34px;
-      border-radius: 26px;
-      text-decoration: none;
       font-family: inherit;
       font-size: 17px;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #06060a;
-      background: #b6ff5c;
-      border: 3px solid #b6ff5c;
-      box-shadow: 0 0 24px rgba(182, 255, 92, 0.45);
+      text-decoration: none;
+      color: #ffffff;
+      border: 2px solid #ffffff;
     }
 
     .note {
       margin-top: 16px;
       font-size: 12px;
-      color: #7d7d7d;
-    }
-
-    @keyframes sky-move {
-      0% {
-        background-position:
-          0 0,
-          0 0,
-          0 0,
-          0 0,
-          40px 60px,
-          80px 20px;
-      }
-
-      100% {
-        background-position:
-          0 0,
-          0 0,
-          0 0,
-          0 -180px,
-          -220px 60px,
-          420px 20px;
-      }
-    }
-
-    @keyframes fog-move {
-      0% {
-        transform: translate(-3%, -2%) scale(1.05);
-        opacity: 0.55;
-      }
-
-      50% {
-        transform: translate(2%, 1%) scale(1.12);
-        opacity: 0.85;
-      }
-
-      100% {
-        transform: translate(4%, -3%) scale(1.08);
-        opacity: 0.6;
-      }
-    }
-
-    @keyframes stars-twinkle {
-      0% {
-        opacity: 0.25;
-      }
-
-      35% {
-        opacity: 0.75;
-      }
-
-      60% {
-        opacity: 0.35;
-      }
-
-      100% {
-        opacity: 0.8;
-      }
-    }
-
-    @keyframes noise-move {
-      0% {
-        transform: translate(0, 0);
-      }
-
-      25% {
-        transform: translate(-8px, 5px);
-      }
-
-      50% {
-        transform: translate(6px, -7px);
-      }
-
-      75% {
-        transform: translate(-4px, -3px);
-      }
-
-      100% {
-        transform: translate(7px, 6px);
-      }
-    }
-
-    @keyframes scan-move {
-      from {
-        background-position: 0 0;
-      }
-
-      to {
-        background-position: 0 40px;
-      }
-    }
-
-    @keyframes flash {
-      0%, 70%, 100% {
-        opacity: 0;
-      }
-
-      72% {
-        opacity: 0.9;
-      }
-
-      74% {
-        opacity: 0;
-      }
-
-      78% {
-        opacity: 0.55;
-      }
-
-      80% {
-        opacity: 0;
-      }
-    }
-
-    @keyframes base-shake {
-      0% {
-        transform: translate(0, 0) skewX(0deg);
-      }
-
-      25% {
-        transform: translate(-2px, 1px) skewX(-3deg);
-      }
-
-      50% {
-        transform: translate(2px, -1px) skewX(2deg);
-      }
-
-      75% {
-        transform: translate(-1px, -2px) skewX(-1deg);
-      }
-
-      100% {
-        transform: translate(1px, 2px) skewX(3deg);
-      }
-    }
-
-    @keyframes slice-a {
-      0% {
-        clip-path: inset(0 0 78% 0);
-        transform: translate(-14px, -4px) skewX(-18deg);
-        opacity: 1;
-      }
-
-      20% {
-        clip-path: inset(18% 0 55% 0);
-        transform: translate(18px, 3px) skewX(14deg);
-        opacity: 0.9;
-      }
-
-      40% {
-        clip-path: inset(48% 0 22% 0);
-        transform: translate(-22px, -2px) skewX(-22deg);
-        opacity: 1;
-      }
-
-      60% {
-        clip-path: inset(65% 0 5% 0);
-        transform: translate(16px, 5px) skewX(16deg);
-        opacity: 0.75;
-      }
-
-      80% {
-        clip-path: inset(8% 0 70% 0);
-        transform: translate(-18px, -5px) skewX(-15deg);
-        opacity: 1;
-      }
-
-      100% {
-        clip-path: inset(35% 0 40% 0);
-        transform: translate(20px, 2px) skewX(20deg);
-        opacity: 0.85;
-      }
-    }
-
-    @keyframes slice-b {
-      0% {
-        clip-path: inset(72% 0 0 0);
-        transform: translate(16px, 4px) skewX(18deg);
-        opacity: 1;
-      }
-
-      20% {
-        clip-path: inset(35% 0 30% 0);
-        transform: translate(-18px, -3px) skewX(-16deg);
-        opacity: 0.8;
-      }
-
-      40% {
-        clip-path: inset(10% 0 68% 0);
-        transform: translate(22px, -4px) skewX(22deg);
-        opacity: 1;
-      }
-
-      60% {
-        clip-path: inset(55% 0 15% 0);
-        transform: translate(-16px, 5px) skewX(-18deg);
-        opacity: 0.7;
-      }
-
-      80% {
-        clip-path: inset(25% 0 50% 0);
-        transform: translate(18px, -2px) skewX(14deg);
-        opacity: 1;
-      }
-
-      100% {
-        clip-path: inset(60% 0 8% 0);
-        transform: translate(-20px, 3px) skewX(-20deg);
-        opacity: 0.9;
-      }
-    }
-
-    @keyframes shift-a {
-      0% {
-        margin-left: -6px;
-      }
-
-      50% {
-        margin-left: 8px;
-      }
-
-      100% {
-        margin-left: -4px;
-      }
-    }
-
-    @keyframes shift-b {
-      0% {
-        margin-left: 7px;
-      }
-
-      50% {
-        margin-left: -9px;
-      }
-
-      100% {
-        margin-left: 5px;
-      }
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <div class="stars"></div>
-  <div class="noise"></div>
-  <div class="scanlines"></div>
-  <div class="flash"></div>
-
   <section class="section visible start">
-    <h1 class="glitch" data-text="притяжение">
-      притяжение
-    </h1>
+    <h1>притяжение</h1>
 
-    <p class="glitch" data-text="иногда одна песня остаётся с тобой не потому, что она просто понравилась, а потому, что с ней связаны моменты, которые невозможно повторить.">
+    <p>
       иногда одна песня остаётся с тобой не потому, что она просто понравилась,
       а потому, что с ней связаны моменты, которые невозможно повторить.
     </p>
@@ -648,19 +229,15 @@
   </section>
 
   <section id="story" class="section hidden">
-    <h2 class="glitch" data-text="смотри, что у меня есть">
-      смотри, что у меня есть
-    </h2>
+    <h2>смотри, что у меня есть</h2>
 
     <div class="photos">
-      <img class="photo" src="photo1.jpg" alt="наше фото">
-      <img class="photo" src="photo2.jpg" alt="наше фото">
-      <img class="photo" src="photo3.jpg" alt="наше фото">
+      <img class="photo" src="photo1.jpg" alt="">
+      <img class="photo" src="photo2.jpg" alt="">
+      <img class="photo" src="photo3.jpg" alt="">
     </div>
 
-    <h2 class="glitch" data-text="маленькие подсказки">
-      маленькие подсказки
-    </h2>
+    <h2>маленькие подсказки</h2>
 
     <div class="cards">
       <div class="card" onclick="flipCard(this)">
@@ -686,11 +263,9 @@
     </div>
 
     <div class="game">
-      <h2 class="glitch" data-text="собери строки">
-        собери строки
-      </h2>
+      <h2>собери строки</h2>
 
-      <p class="glitch" data-text="нажми на начало фразы, затем на её продолжение.">
+      <p>
         нажми на начало фразы, затем на её продолжение.
       </p>
 
@@ -761,11 +336,9 @@
   </section>
 
   <section id="final" class="section hidden">
-    <h2 class="glitch" data-text="открыть подарок">
-      открыть подарок
-    </h2>
+    <h2>открыть подарок</h2>
 
-    <p class="glitch" data-text="кое-что уже ждёт тебя в telegram.">
+    <p class="final-text">
       кое-что уже ждёт тебя в telegram.
     </p>
 
@@ -779,59 +352,6 @@
   </section>
 
   <script>
-    const glitchItems = document.querySelectorAll(".glitch");
-    const symbols = "▓▒░█@#$%&*!?/\\|<>{}[]01";
-
-    function randomText(text) {
-      return text
-        .split("")
-        .map(char => {
-          if (char === " ") return " ";
-          return Math.random() < 0.22
-            ? symbols[Math.floor(Math.random() * symbols.length)]
-            : char;
-        })
-        .join("");
-    }
-
-    function hardcoreGlitch() {
-      glitchItems.forEach(item => {
-        const original = item.dataset.text;
-
-        item.dataset.text = randomText(original);
-
-        const intensity = 4 + Math.random() * 20;
-
-        item.style.transform = `
-          translate(
-            ${(Math.random() - 0.5) * intensity}px,
-            ${(Math.random() - 0.5) * intensity}px
-          )
-          skewX(${(Math.random() - 0.5) * 26}deg)
-          scale(${0.96 + Math.random() * 0.1})
-        `;
-
-        item.style.filter = `
-          blur(${Math.random() * 2}px)
-          contrast(${1 + Math.random() * 1.6})
-        `;
-
-        setTimeout(() => {
-          item.dataset.text = original;
-          item.style.transform = "";
-          item.style.filter = "";
-        }, 40 + Math.random() * 100);
-      });
-    }
-
-    setInterval(hardcoreGlitch, 200);
-
-    document.addEventListener("click", () => {
-      for (let i = 0; i < 7; i++) {
-        setTimeout(hardcoreGlitch, i * 35);
-      }
-    });
-
     let selectedLeft = null;
     let matchedPairs = 0;
 
