@@ -12,49 +12,97 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(255, 47, 210, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.08), transparent 45%),
-        #050008;
-      color: #e8e8e8;
+      color: #e6e6e6;
       font-family: Arial, sans-serif;
-      padding: 30px 18px 70px;
+      padding: 40px 18px 80px;
       text-align: center;
       overflow-x: hidden;
+      background-color: #06060a;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 0, 128, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 22%, rgba(170, 255, 0, 0.10), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 0, 128, 0.08), transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.09) 0px,
+          rgba(255, 255, 255, 0.09) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      mix-blend-mode: overlay;
+      animation: scan 3s linear infinite;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -60%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.20) 1px, transparent 1px);
+      background-size: 3px 3px, 5px 5px;
+      background-position: 0 0, 1px 2px;
+      animation: noise 0.18s steps(3) infinite;
     }
 
     h1,
     h2 {
       text-transform: uppercase;
       letter-spacing: 3px;
+      position: relative;
+      z-index: 3;
     }
 
     h1 {
-      margin: 20px 0 10px;
+      margin: 20px 0 12px;
       font-size: 34px;
-      color: #f5f5f5;
+      color: #ffffff;
       text-shadow:
-        2px 0 rgba(255, 47, 210, 0.55),
-        -2px 0 rgba(0, 229, 255, 0.45);
-      animation: glitch 4s infinite;
+        2px 0 rgba(255, 0, 128, 0.75),
+        -2px 0 rgba(170, 255, 0, 0.55);
+      animation: text-glitch 3.5s infinite;
     }
 
     h2 {
       margin: 45px 0 16px;
-      font-size: 17px;
-      color: #00e5ff;
-      text-shadow: 0 0 16px rgba(0, 229, 255, 0.5);
+      font-size: 16px;
+      color: #b6ff5c;
+      text-shadow: 0 0 16px rgba(170, 255, 0, 0.45);
     }
 
     p {
+      position: relative;
+      z-index: 3;
       max-width: 400px;
       margin: 0 auto;
       font-size: 15px;
       line-height: 1.65;
-      color: #cfcfcf;
+      color: #c8c8c8;
     }
 
     .section {
+      position: relative;
+      z-index: 3;
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.8s ease, transform 0.8s ease;
@@ -65,27 +113,27 @@
       transform: translateY(0);
     }
 
-    .start {
-      margin-top: 20px;
-    }
-
-    .start-button {
-      margin-top: 24px;
-      padding: 15px 30px;
-      font-size: 15px;
+    .start-button,
+    .sound-button {
+      position: relative;
+      z-index: 3;
+      padding: 15px 28px;
+      font-size: 14px;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #ff2fd2;
+      color: #ff2f8f;
       background: transparent;
-      border: 1px solid rgba(255, 47, 210, 0.55);
-      border-radius: 30px;
+      border: 1px solid rgba(255, 47, 143, 0.65);
+      border-radius: 4px;
       cursor: pointer;
       transition: 0.3s;
     }
 
-    .start-button:hover {
-      background: rgba(255, 47, 210, 0.12);
-      box-shadow: 0 0 22px rgba(255, 47, 210, 0.35);
+    .start-button:hover,
+    .sound-button:hover {
+      color: #ffffff;
+      background: rgba(255, 47, 143, 0.12);
+      box-shadow: 0 0 22px rgba(255, 47, 143, 0.45);
     }
 
     .hidden {
@@ -103,15 +151,11 @@
       width: 100%;
       max-width: 350px;
       margin: 0 auto;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      filter: grayscale(25%) contrast(105%);
-      transition: 0.4s;
-    }
-
-    .photo:hover {
-      filter: grayscale(0%) contrast(110%);
-      box-shadow: 0 0 24px rgba(255, 47, 210, 0.2);
+      display: block;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 0, 128, 0.28);
+      filter: grayscale(30%) contrast(112%) brightness(0.94);
+      box-shadow: 0 0 28px rgba(255, 0, 128, 0.16);
     }
 
     .cards {
@@ -124,7 +168,7 @@
     .card {
       width: 100%;
       max-width: 330px;
-      height: 190px;
+      height: 185px;
       margin: 0 auto;
       perspective: 900px;
       cursor: pointer;
@@ -150,7 +194,7 @@
       align-items: center;
       justify-content: center;
       padding: 22px;
-      border-radius: 18px;
+      border-radius: 4px;
       backface-visibility: hidden;
       font-size: 15px;
       line-height: 1.55;
@@ -158,37 +202,19 @@
 
     .card-front {
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      color: #9fe9ff;
+      border: 1px solid rgba(170, 255, 0, 0.35);
+      color: #d8ff9e;
     }
 
     .card-back {
-      background: rgba(255, 47, 210, 0.06);
-      border: 1px solid rgba(255, 47, 210, 0.35);
-      color: #ffd9f4;
+      background: rgba(255, 0, 128, 0.07);
+      border: 1px solid rgba(255, 47, 143, 0.45);
+      color: #ffd6e8;
       transform: rotateY(180deg);
     }
 
     .sound {
       margin-top: 45px;
-    }
-
-    .sound-button {
-      padding: 14px 26px;
-      font-size: 14px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #00e5ff;
-      background: transparent;
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      border-radius: 30px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .sound-button:hover {
-      background: rgba(0, 229, 255, 0.1);
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
     }
 
     .final {
@@ -204,15 +230,15 @@
     .telegram {
       display: inline-block;
       margin-top: 22px;
-      padding: 15px 30px;
-      border-radius: 30px;
+      padding: 15px 28px;
+      border-radius: 4px;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #050008;
-      background: #00e5ff;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
+      color: #06060a;
+      background: #b6ff5c;
+      box-shadow: 0 0 24px rgba(170, 255, 0, 0.45);
     }
 
     .note {
@@ -221,33 +247,76 @@
       color: #7d7d7d;
     }
 
-    @keyframes glitch {
-      0%, 92%, 100% {
+    @keyframes noise {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      20% {
+        transform: translate(-3px, 2px);
+      }
+
+      40% {
+        transform: translate(2px, -3px);
+      }
+
+      60% {
+        transform: translate(-2px, -1px);
+      }
+
+      80% {
+        transform: translate(3px, 1px);
+      }
+
+      100% {
+        transform: translate(0, 0);
+      }
+    }
+
+    @keyframes scan {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(6px);
+      }
+    }
+
+    @keyframes text-glitch {
+      0%, 82%, 100% {
         transform: translate(0);
         text-shadow:
-          2px 0 rgba(255, 47, 210, 0.55),
-          -2px 0 rgba(0, 229, 255, 0.45);
+          2px 0 rgba(255, 0, 128, 0.75),
+          -2px 0 rgba(170, 255, 0, 0.55);
       }
 
-      93% {
+      84% {
         transform: translate(-2px, 1px);
         text-shadow:
-          4px 0 rgba(255, 47, 210, 0.7),
-          -4px 0 rgba(0, 229, 255, 0.6);
+          4px 0 rgba(255, 0, 128, 0.85),
+          -4px 0 rgba(170, 255, 0, 0.65);
       }
 
-      95% {
+      86% {
         transform: translate(2px, -1px);
         text-shadow:
-          -4px 0 rgba(255, 47, 210, 0.7),
-          4px 0 rgba(0, 229, 255, 0.6);
+          -4px 0 rgba(255, 0, 128, 0.85),
+          4px 0 rgba(170, 255, 0, 0.65);
       }
 
-      97% {
+      88% {
         transform: translate(-1px, 0);
         text-shadow:
-          2px 0 rgba(255, 47, 210, 0.55),
-          -2px 0 rgba(0, 229, 255, 0.45);
+          2px 0 rgba(255, 0, 128, 0.75),
+          -2px 0 rgba(170, 255, 0, 0.55);
+      }
+
+      90% {
+        transform: translate(1px, 1px);
+        text-shadow:
+          3px 0 rgba(255, 0, 128, 0.8),
+          -3px 0 rgba(170, 255, 0, 0.6);
       }
     }
   </style>
