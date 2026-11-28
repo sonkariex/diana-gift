@@ -17,21 +17,29 @@
       padding: 40px 18px 80px;
       text-align: center;
       overflow-x: hidden;
-      background-color: #0a0a0d;
+      background-color: #05050a;
       background-image:
-        linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px),
-        linear-gradient(245deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 11px),
-        linear-gradient(65deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 14px),
-        radial-gradient(circle at 25% 15%, rgba(255, 0, 128, 0.10), transparent 45%),
-        radial-gradient(circle at 78% 25%, rgba(170, 255, 0, 0.07), transparent 42%),
-        linear-gradient(#0a0a0d, #050508);
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, 0.10), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(170, 255, 0, 0.07), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(120, 120, 150, 0.10), transparent 55%),
+        radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.6px),
+        radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1.4px);
       background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
         180px 180px,
-        220px 220px,
-        300px 300px,
-        100% 100%,
-        100% 100%,
-        100% 100%;
+        260px 260px,
+        340px 340px;
+      background-position:
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        40px 60px,
+        80px 20px;
+      animation: sky-move 60s linear infinite;
     }
 
     body::before {
@@ -41,11 +49,10 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(100deg, transparent 0 46%, rgba(255, 255, 255, 0.035) 47% 48%, transparent 49% 100%),
-        linear-gradient(80deg, transparent 0 68%, rgba(255, 255, 255, 0.025) 69% 70%, transparent 71% 100%),
-        linear-gradient(160deg, transparent 0 82%, rgba(255, 255, 255, 0.03) 83% 84%, transparent 85% 100%);
-      mix-blend-mode: overlay;
-      animation: paper-shift 9s ease-in-out infinite alternate;
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.05), transparent 40%),
+        radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.04), transparent 45%);
+      mix-blend-mode: screen;
+      animation: fog-move 35s ease-in-out infinite alternate;
     }
 
     body::after {
@@ -55,10 +62,24 @@
       z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(transparent 0 48%, rgba(255, 255, 255, 0.045) 49% 50%, transparent 51% 100%),
-        linear-gradient(transparent 0 73%, rgba(255, 255, 255, 0.03) 74% 75%, transparent 76% 100%);
+        linear-gradient(transparent 0 49%, rgba(255, 255, 255, 0.035) 50% 51%, transparent 52% 100%),
+        linear-gradient(transparent 0 74%, rgba(255, 255, 255, 0.025) 75% 76%, transparent 77% 100%);
       mix-blend-mode: overlay;
-      animation: glitch-lines 2.8s steps(6) infinite;
+      animation: glitch-lines 3.2s steps(6) infinite;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
+      background-size:
+        220px 220px,
+        320px 320px;
+      animation: stars-twinkle 4s ease-in-out infinite alternate;
     }
 
     h1,
@@ -76,7 +97,7 @@
       text-shadow:
         3px 0 rgba(255, 0, 128, 0.75),
         -3px 0 rgba(170, 255, 0, 0.5);
-      animation: melt-glitch 4.5s infinite;
+      animation: broken-screen 5s infinite;
     }
 
     h2 {
@@ -84,6 +105,7 @@
       font-size: 17px;
       color: #b6ff5c;
       text-shadow: 0 0 18px rgba(170, 255, 0, 0.4);
+      animation: broken-screen 6s infinite;
     }
 
     p {
@@ -94,6 +116,7 @@
       font-size: 15px;
       line-height: 1.35;
       color: #cfcfcf;
+      animation: broken-screen-soft 7s infinite;
     }
 
     .section {
@@ -114,17 +137,18 @@
       position: relative;
       z-index: 3;
       margin-top: 26px;
-      padding: 17px 34px;
+      padding: 18px 36px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 17px;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #ff2f8f;
       background: rgba(10, 10, 13, 0.75);
       border: 3px solid rgba(255, 47, 143, 0.75);
-      border-radius: 24px;
+      border-radius: 26px;
       cursor: pointer;
       transition: 0.3s;
+      animation: broken-screen-soft 6s infinite;
     }
 
     .start-button:hover,
@@ -150,7 +174,7 @@
       max-width: 350px;
       margin: 0 auto;
       display: block;
-      border-radius: 22px;
+      border-radius: 24px;
       border: 3px solid rgba(255, 47, 143, 0.4);
       filter: grayscale(25%) contrast(110%) brightness(0.95);
       box-shadow: 0 0 28px rgba(255, 0, 128, 0.16);
@@ -194,8 +218,9 @@
       padding: 24px;
       border-radius: 24px;
       backface-visibility: hidden;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.35;
+      animation: broken-screen-soft 7s infinite;
     }
 
     .card-front {
@@ -216,13 +241,14 @@
     }
 
     .game-board {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       margin-top: 22px;
+      align-items: start;
     }
 
-    .game-row {
+    .game-column {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -230,18 +256,17 @@
 
     .game-button {
       width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-      padding: 15px 18px;
+      padding: 16px 12px;
       font-family: inherit;
-      font-size: 14px;
-      line-height: 1.3;
+      font-size: 16px;
+      line-height: 1.25;
       color: #d8d8d8;
       background: rgba(255, 255, 255, 0.03);
       border: 3px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
       cursor: pointer;
       transition: 0.25s;
+      animation: broken-screen-soft 6s infinite;
     }
 
     .game-button.selected {
@@ -260,7 +285,7 @@
 
     .game-counter {
       margin-top: 20px;
-      font-size: 14px;
+      font-size: 15px;
       color: #b6ff5c;
     }
 
@@ -281,11 +306,11 @@
     .telegram {
       display: inline-block;
       margin-top: 22px;
-      padding: 17px 32px;
-      border-radius: 24px;
+      padding: 18px 34px;
+      border-radius: 26px;
       text-decoration: none;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 17px;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #06060a;
@@ -300,90 +325,182 @@
       color: #7d7d7d;
     }
 
-    @keyframes paper-shift {
+    @keyframes sky-move {
       0% {
-        transform: translate(0, 0);
-      }
-
-      50% {
-        transform: translate(-3px, 2px);
+        background-position:
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          40px 60px,
+          80px 20px;
       }
 
       100% {
-        transform: translate(2px, -2px);
+        background-position:
+          0 0,
+          0 0,
+          0 0,
+          0 -180px,
+          -220px 60px,
+          420px 20px;
+      }
+    }
+
+    @keyframes fog-move {
+      0% {
+        transform: translate(-3%, -2%) scale(1.05);
+        opacity: 0.55;
+      }
+
+      50% {
+        transform: translate(2%, 1%) scale(1.12);
+        opacity: 0.85;
+      }
+
+      100% {
+        transform: translate(4%, -3%) scale(1.08);
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes stars-twinkle {
+      0% {
+        opacity: 0.25;
+      }
+
+      35% {
+        opacity: 0.75;
+      }
+
+      60% {
+        opacity: 0.35;
+      }
+
+      100% {
+        opacity: 0.8;
       }
     }
 
     @keyframes glitch-lines {
       0%, 68%, 100% {
-        opacity: 0.25;
+        opacity: 0.2;
         transform: translateY(0);
       }
 
       70% {
-        opacity: 0.75;
+        opacity: 0.7;
         transform: translateY(-4px);
       }
 
       73% {
-        opacity: 0.35;
+        opacity: 0.3;
         transform: translateY(3px);
       }
 
       76% {
-        opacity: 0.65;
+        opacity: 0.6;
         transform: translateY(-2px);
       }
 
       80% {
-        opacity: 0.25;
+        opacity: 0.2;
         transform: translateY(0);
       }
     }
 
-    @keyframes melt-glitch {
-      0%, 78%, 100% {
-        transform: translate(0, 0) skewX(0deg);
+    @keyframes broken-screen {
+      0%, 72%, 100% {
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: none;
         text-shadow:
-          3px 0 rgba(255, 0, 128, 0.75),
-          -3px 0 rgba(170, 255, 0, 0.5);
+          1px 0 rgba(255, 0, 128, 0.35),
+          -1px 0 rgba(170, 255, 0, 0.25);
+      }
+
+      74% {
+        opacity: 0.35;
+        transform: translate(-2px, 1px);
+        filter: blur(0.4px);
+        text-shadow:
+          3px 0 rgba(255, 0, 128, 0.5),
+          -3px 0 rgba(170, 255, 0, 0.4);
+      }
+
+      76% {
+        opacity: 0.9;
+        transform: translate(2px, -1px);
+        filter: blur(0.2px);
+        text-shadow:
+          -3px 1px rgba(255, 0, 128, 0.5),
+          3px -1px rgba(170, 255, 0, 0.4);
+      }
+
+      78% {
+        opacity: 0.15;
+        transform: translate(-1px, 0);
+        filter: blur(0.6px);
       }
 
       80% {
-        transform: translate(-3px, 2px) skewX(-4deg);
+        opacity: 1;
+        transform: translate(1px, 1px);
+        filter: none;
         text-shadow:
-          6px 2px rgba(255, 0, 128, 0.85),
-          -6px -2px rgba(170, 255, 0, 0.6);
+          2px 0 rgba(255, 0, 128, 0.4),
+          -2px 0 rgba(170, 255, 0, 0.3);
       }
 
       83% {
-        transform: translate(3px, -2px) skewX(5deg);
-        text-shadow:
-          -6px 2px rgba(255, 0, 128, 0.85),
-          6px -2px rgba(170, 255, 0, 0.6);
+        opacity: 0.55;
+        transform: translate(-2px, -1px);
+        filter: blur(0.3px);
       }
 
       86% {
-        transform: translate(-1px, 1px) skewX(-2deg);
-        text-shadow:
-          4px 0 rgba(255, 0, 128, 0.8),
-          -4px 0 rgba(170, 255, 0, 0.55);
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: none;
+      }
+    }
+
+    @keyframes broken-screen-soft {
+      0%, 76%, 100% {
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: none;
       }
 
-      89% {
-        transform: translate(2px, 0) skewX(3deg);
-        text-shadow:
-          -4px 1px rgba(255, 0, 128, 0.8),
-          4px -1px rgba(170, 255, 0, 0.55);
+      78% {
+        opacity: 0.55;
+        transform: translate(-1px, 1px);
+        filter: blur(0.3px);
       }
 
-      92% {
-        transform: translate(0, 0) skewX(0deg);
+      81% {
+        opacity: 0.9;
+        transform: translate(1px, -1px);
+        filter: blur(0.15px);
+      }
+
+      84% {
+        opacity: 0.3;
+        transform: translate(-1px, 0);
+        filter: blur(0.45px);
+      }
+
+      87% {
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="stars"></div>
+
   <section class="section visible start">
     <h1>притяжение</h1>
 
@@ -435,7 +552,7 @@
       <h2>собери строки</h2>
 
       <p>
-        знаешь что делать?.
+        нажми на начало фразы, затем на её продолжение.
       </p>
 
       <div class="game-counter" id="gameCounter">
@@ -443,22 +560,56 @@
       </div>
 
       <div class="game-board">
-        <div class="game-row">
-          <button class="game-button left" data-pair="1" onclick="chooseLeft(this)">мой смысл жизни</button>
-          <button class="game-button left" data-pair="2" onclick="chooseLeft(this)">если это не любовь</button>
-          <button class="game-button left" data-pair="3" onclick="chooseLeft(this)">сколько стоит любовь</button>
-          <button class="game-button left" data-pair="4" onclick="chooseLeft(this)">мы будем танцевать даже под дождём</button>
-          <button class="game-button left" data-pair="5" onclick="chooseLeft(this)">наконец-то мы вдвоём в синтетическом раю</button>
-          <button class="game-button left" data-pair="6" onclick="chooseLeft(this)">я ззнаю ты придёшь чтобы меня спасти</button>
+        <div class="game-column">
+          <button class="game-button left" data-pair="1" onclick="chooseLeft(this)">
+            [СТРОКА 1 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="2" onclick="chooseLeft(this)">
+            [СТРОКА 2 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="3" onclick="chooseLeft(this)">
+            [СТРОКА 3 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="4" onclick="chooseLeft(this)">
+            [СТРОКА 4 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="5" onclick="chooseLeft(this)">
+            [СТРОКА 5 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="6" onclick="chooseLeft(this)">
+            [СТРОКА 6 — НАЧАЛО]
+          </button>
         </div>
 
-        <div class="game-row">
-          <button class="game-button right" data-pair="4" onclick="chooseRight(this)">и нам никто не нужен, только мы вдвоём</button>
-          <button class="game-button right" data-pair="6" onclick="chooseRight(this)">родная, походу нас примагнитило</button>
-          <button class="game-button right" data-pair="1" onclick="chooseRight(this)">мемы, мемы</button>
-          <button class="game-button right" data-pair="3" onclick="chooseRight(this)">спроси у диллера ночью</button>
-          <button class="game-button right" data-pair="5" onclick="chooseRight(this)">каждый раз как будто первый я тебя не узнаю</button>
-          <button class="game-button right" data-pair="2" onclick="chooseRight(this)">значит бога больше нет</button>
+        <div class="game-column">
+          <button class="game-button right" data-pair="4" onclick="chooseRight(this)">
+            [СТРОКА 4 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="6" onclick="chooseRight(this)">
+            [СТРОКА 6 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="1" onclick="chooseRight(this)">
+            [СТРОКА 1 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="3" onclick="chooseRight(this)">
+            [СТРОКА 3 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="5" onclick="chooseRight(this)">
+            [СТРОКА 5 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="2" onclick="chooseRight(this)">
+            [СТРОКА 2 — ПРОДОЛЖЕНИЕ]
+          </button>
         </div>
       </div>
 
@@ -474,15 +625,15 @@
     <h2>открыть подарок</h2>
 
     <p class="final-text">
-      кое-что уже ждёт тебя в тг :)
+      кое-что уже ждёт тебя в telegram.
     </p>
 
-    <a class="telegram" href="https://t.me/holy_sofy">
-      открыть
+    <a class="telegram" href="https://t.me/ТВОЙ_ТЕЛЕГРАМ">
+      открыть telegram
     </a>
 
     <p class="note">
-      моей любимой <3
+      сайт сделан специально для тебя.
     </p>
   </section>
 
