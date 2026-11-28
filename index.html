@@ -62,10 +62,10 @@
       z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(transparent 0 49%, rgba(255, 255, 255, 0.035) 50% 51%, transparent 52% 100%),
-        linear-gradient(transparent 0 74%, rgba(255, 255, 255, 0.025) 75% 76%, transparent 77% 100%);
+        linear-gradient(transparent 0 49%, rgba(255, 255, 255, 0.05) 50% 51%, transparent 52% 100%),
+        linear-gradient(transparent 0 74%, rgba(255, 255, 255, 0.035) 75% 76%, transparent 77% 100%);
       mix-blend-mode: overlay;
-      animation: glitch-lines 3.2s steps(6) infinite;
+      animation: glitch-lines 2.6s steps(6) infinite;
     }
 
     .stars {
@@ -97,7 +97,7 @@
       text-shadow:
         3px 0 rgba(255, 0, 128, 0.75),
         -3px 0 rgba(170, 255, 0, 0.5);
-      animation: broken-screen 5s infinite;
+      animation: digital-glitch 3.5s infinite;
     }
 
     h2 {
@@ -105,7 +105,7 @@
       font-size: 17px;
       color: #b6ff5c;
       text-shadow: 0 0 18px rgba(170, 255, 0, 0.4);
-      animation: broken-screen 6s infinite;
+      animation: digital-glitch 5s infinite;
     }
 
     p {
@@ -116,7 +116,7 @@
       font-size: 15px;
       line-height: 1.35;
       color: #cfcfcf;
-      animation: broken-screen-soft 7s infinite;
+      animation: digital-glitch-soft 6s infinite;
     }
 
     .section {
@@ -148,7 +148,7 @@
       border-radius: 26px;
       cursor: pointer;
       transition: 0.3s;
-      animation: broken-screen-soft 6s infinite;
+      animation: digital-glitch-soft 5s infinite;
     }
 
     .start-button:hover,
@@ -194,7 +194,7 @@
       margin: 0 auto;
       perspective: 900px;
       cursor: pointer;
-      animation: broken-screen-soft 7s infinite;
+      animation: digital-glitch-soft 6s infinite;
     }
 
     .card-inner {
@@ -266,7 +266,7 @@
       border-radius: 22px;
       cursor: pointer;
       transition: 0.25s;
-      animation: broken-screen-soft 6s infinite;
+      animation: digital-glitch-soft 5s infinite;
     }
 
     .game-button.selected {
@@ -383,114 +383,105 @@
     }
 
     @keyframes glitch-lines {
-      0%, 68%, 100% {
-        opacity: 0.2;
+      0%, 62%, 100% {
+        opacity: 0.25;
         transform: translateY(0);
       }
 
+      64% {
+        opacity: 0.85;
+        transform: translateY(-5px);
+      }
+
+      67% {
+        opacity: 0.35;
+        transform: translateY(4px);
+      }
+
       70% {
-        opacity: 0.7;
-        transform: translateY(-4px);
+        opacity: 0.75;
+        transform: translateY(-3px);
       }
 
-      73% {
-        opacity: 0.3;
-        transform: translateY(3px);
-      }
-
-      76% {
-        opacity: 0.6;
-        transform: translateY(-2px);
-      }
-
-      80% {
-        opacity: 0.2;
+      74% {
+        opacity: 0.25;
         transform: translateY(0);
       }
     }
 
-    @keyframes broken-screen {
+    @keyframes digital-glitch {
+      0%, 66%, 100% {
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: none;
+        text-shadow:
+          2px 0 rgba(255, 0, 128, 0.55),
+          -2px 0 rgba(170, 255, 0, 0.4);
+      }
+
+      68% {
+        opacity: 0.7;
+        transform: translate(-4px, 1px) skewX(-7deg);
+        filter: contrast(125%);
+        text-shadow:
+          4px 0 rgba(255, 255, 255, 0.5),
+          -4px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      70% {
+        opacity: 0.2;
+        transform: translate(5px, -2px) skewX(9deg);
+        filter: blur(0.5px) contrast(140%);
+      }
+
+      72% {
+        opacity: 1;
+        transform: translate(-3px, 1px) skewX(-4deg);
+        filter: none;
+        text-shadow:
+          -5px 0 rgba(255, 255, 255, 0.55),
+          5px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      74% {
+        opacity: 0.45;
+        transform: translate(3px, 0) skewX(6deg);
+        filter: blur(0.35px);
+      }
+
+      77% {
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: none;
+      }
+    }
+
+    @keyframes digital-glitch-soft {
       0%, 72%, 100% {
         opacity: 1;
         transform: translate(0, 0);
         filter: none;
-        text-shadow:
-          1px 0 rgba(255, 0, 128, 0.35),
-          -1px 0 rgba(170, 255, 0, 0.25);
       }
 
       74% {
-        opacity: 0.35;
-        transform: translate(-2px, 1px);
-        filter: blur(0.4px);
-        text-shadow:
-          3px 0 rgba(255, 0, 128, 0.5),
-          -3px 0 rgba(170, 255, 0, 0.4);
+        opacity: 0.55;
+        transform: translate(-2px, 1px) skewX(-3deg);
+        filter: blur(0.3px);
       }
 
-      76% {
+      77% {
         opacity: 0.9;
-        transform: translate(2px, -1px);
+        transform: translate(2px, -1px) skewX(4deg);
         filter: blur(0.2px);
-        text-shadow:
-          -3px 1px rgba(255, 0, 128, 0.5),
-          3px -1px rgba(170, 255, 0, 0.4);
-      }
-
-      78% {
-        opacity: 0.15;
-        transform: translate(-1px, 0);
-        filter: blur(0.6px);
       }
 
       80% {
-        opacity: 1;
-        transform: translate(1px, 1px);
-        filter: none;
-        text-shadow:
-          2px 0 rgba(255, 0, 128, 0.4),
-          -2px 0 rgba(170, 255, 0, 0.3);
-      }
-
-      83% {
-        opacity: 0.55;
-        transform: translate(-2px, -1px);
-        filter: blur(0.3px);
-      }
-
-      86% {
-        opacity: 1;
-        transform: translate(0, 0);
-        filter: none;
-      }
-    }
-
-    @keyframes broken-screen-soft {
-      0%, 76%, 100% {
-        opacity: 1;
-        transform: translate(0, 0);
-        filter: none;
-      }
-
-      78% {
-        opacity: 0.55;
-        transform: translate(-1px, 1px);
-        filter: blur(0.3px);
-      }
-
-      81% {
-        opacity: 0.9;
-        transform: translate(1px, -1px);
-        filter: blur(0.15px);
-      }
-
-      84% {
-        opacity: 0.3;
-        transform: translate(-1px, 0);
+        opacity: 0.25;
+        transform: translate(-1px, 0) skewX(-2deg);
         filter: blur(0.45px);
       }
 
-      87% {
+      83% {
         opacity: 1;
         transform: translate(0, 0);
         filter: none;
