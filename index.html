@@ -26,7 +26,7 @@
       inset: -50%;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.28;
+      opacity: 0.32;
       background-image:
         repeating-conic-gradient(
           #ffffff 0% 0.0001%,
@@ -45,8 +45,8 @@
       background:
         repeating-linear-gradient(
           to bottom,
-          rgba(255, 255, 255, 0.07) 0px,
-          rgba(255, 255, 255, 0.07) 1px,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
           transparent 1px,
           transparent 4px
         );
@@ -62,9 +62,9 @@
         linear-gradient(
           90deg,
           transparent 0%,
-          rgba(255, 47, 143, 0.22) 45%,
+          rgba(255, 47, 143, 0.25) 45%,
           transparent 55%,
-          rgba(182, 255, 92, 0.18) 60%,
+          rgba(182, 255, 92, 0.2) 60%,
           transparent 100%
         );
       opacity: 0;
@@ -693,35 +693,35 @@
 
         item.dataset.text = randomText(original);
 
-        const intensity = 4 + Math.random() * 18;
+        const intensity = 4 + Math.random() * 20;
 
         item.style.transform = `
           translate(
             ${(Math.random() - 0.5) * intensity}px,
             ${(Math.random() - 0.5) * intensity}px
           )
-          skewX(${(Math.random() - 0.5) * 24}deg)
-          scale(${0.97 + Math.random() * 0.08})
+          skewX(${(Math.random() - 0.5) * 26}deg)
+          scale(${0.96 + Math.random() * 0.1})
         `;
 
         item.style.filter = `
-          blur(${Math.random() * 1.8}px)
-          contrast(${1 + Math.random() * 1.4})
+          blur(${Math.random() * 2}px)
+          contrast(${1 + Math.random() * 1.6})
         `;
 
         setTimeout(() => {
           item.dataset.text = original;
           item.style.transform = "";
           item.style.filter = "";
-        }, 40 + Math.random() * 90);
+        }, 40 + Math.random() * 100);
       });
     }
 
-    setInterval(hardcoreGlitch, 220);
+    setInterval(hardcoreGlitch, 200);
 
     document.addEventListener("click", () => {
-      for (let i = 0; i < 6; i++) {
-        setTimeout(hardcoreGlitch, i * 40);
+      for (let i = 0; i < 7; i++) {
+        setTimeout(hardcoreGlitch, i * 35);
       }
     });
 
