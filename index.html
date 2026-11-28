@@ -1,706 +1,403 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>притяжение</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLITCH SITE</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: #e8e8e8;
-      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
-      padding: 40px 18px 80px;
-      text-align: center;
-      overflow-x: hidden;
-      background-color: #05050a;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(255, 0, 128, 0.10), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(170, 255, 0, 0.07), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(120, 120, 150, 0.10), transparent 55%),
-        radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.6px),
-        radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.5px),
-        radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1.4px);
-      background-size:
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        180px 180px,
-        260px 260px,
-        340px 340px;
-      background-position:
-        0 0,
-        0 0,
-        0 0,
-        0 0,
-        40px 60px,
-        80px 20px;
-      animation: sky-move 60s linear infinite;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.05), transparent 40%),
-        radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.04), transparent 45%);
-      mix-blend-mode: screen;
-      animation: fog-move 35s ease-in-out infinite alternate;
-    }
+html,
+body {
+  min-height: 100%;
+}
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        linear-gradient(transparent 0 49%, rgba(255, 255, 255, 0.05) 50% 51%, transparent 52% 100%),
-        linear-gradient(transparent 0 74%, rgba(255, 255, 255, 0.035) 75% 76%, transparent 77% 100%);
-      mix-blend-mode: overlay;
-      animation: glitch-lines 2.6s steps(6) infinite;
-    }
+body {
+  overflow-x: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "Arial Black", Arial, sans-serif;
+  text-align: center;
+  cursor: crosshair;
+}
 
-    .stars {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.5px),
-        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
-      background-size:
-        220px 220px,
-        320px 320px;
-      animation: stars-twinkle 4s ease-in-out infinite alternate;
-    }
+/* ФОНОВЫЙ ШУМ */
+.noise {
+  position: fixed;
+  inset: -60%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  background-image:
+    repeating-conic-gradient(
+      #fff 0% 0.0001%,
+      transparent 0.0002% 0.03%
+    );
+  background-size: 3px 3px;
+  animation: noise-move 0.05s steps(4) infinite;
+}
 
-    h1,
-    h2 {
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      position: relative;
-      z-index: 3;
-    }
+@keyframes noise-move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-14px, 8px); }
+  50% { transform: translate(12px, -10px); }
+  75% { transform: translate(-7px, -6px); }
+  100% { transform: translate(13px, 9px); }
+}
 
-    h1 {
-      margin: 20px 0 12px;
-      font-size: 36px;
-      color: #ffffff;
-      text-shadow:
-        3px 0 rgba(255, 0, 128, 0.75),
-        -3px 0 rgba(170, 255, 0, 0.5);
-      animation: digital-glitch 3.5s infinite;
-    }
+/* СКАНЛАЙНЫ */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  animation: scan-move 0.15s linear infinite;
+}
 
-    h2 {
-      margin: 45px 0 16px;
-      font-size: 17px;
-      color: #b6ff5c;
-      text-shadow: 0 0 18px rgba(170, 255, 0, 0.4);
-      animation: digital-glitch 5s infinite;
-    }
+@keyframes scan-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 40px; }
+}
 
-    p {
-      position: relative;
-      z-index: 3;
-      max-width: 420px;
-      margin: 0 auto;
-      font-size: 15px;
-      line-height: 1.35;
-      color: #cfcfcf;
-      animation: digital-glitch-soft 6s infinite;
-    }
+/* РЕЗКИЕ ВСПЫШКИ */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 0, 80, 0.4) 45%,
+      transparent 55%,
+      rgba(0, 255, 240, 0.4) 60%,
+      transparent 100%
+    );
+  animation: flash 0.1s steps(2) infinite;
+}
 
-    .section {
-      position: relative;
-      z-index: 3;
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
+@keyframes flash {
+  0%, 60%, 100% { opacity: 0; }
+  62% { opacity: 1; }
+  64% { opacity: 0; }
+  68% { opacity: 0.8; }
+  70% { opacity: 0; }
+}
 
-    .section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* ТЁМНЫЕ КРАЯ */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+}
 
-    .start-button,
-    .sound-button {
-      position: relative;
-      z-index: 3;
-      margin-top: 26px;
-      padding: 18px 36px;
-      font-family: inherit;
-      font-size: 17px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #ff2f8f;
-      background: rgba(10, 10, 13, 0.75);
-      border: 3px solid rgba(255, 47, 143, 0.75);
-      border-radius: 26px;
-      cursor: pointer;
-      transition: 0.3s;
-      animation: digital-glitch-soft 5s infinite;
-    }
+/* ОСНОВНОЙ КОНТЕНТ */
+.site {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
 
-    .start-button:hover,
-    .sound-button:hover {
-      color: #ffffff;
-      background: rgba(255, 47, 143, 0.12);
-      box-shadow: 0 0 24px rgba(255, 47, 143, 0.45);
-    }
+.hero {
+  margin-bottom: 60px;
+}
 
-    .hidden {
-      display: none;
-    }
+.content {
+  max-width: 900px;
+  margin-bottom: 60px;
+}
 
-    .photos {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-top: 24px;
-    }
+.footer {
+  margin-top: auto;
+  padding-bottom: 20px;
+}
 
-    .photo {
-      width: 100%;
-      max-width: 350px;
-      margin: 0 auto;
-      display: block;
-      border-radius: 24px;
-      border: 3px solid rgba(255, 47, 143, 0.4);
-      filter: grayscale(25%) contrast(110%) brightness(0.95);
-      box-shadow: 0 0 28px rgba(255, 0, 128, 0.16);
-    }
+.tiny {
+  font-size: clamp(10px, 2vw, 18px);
+  letter-spacing: 6px;
+}
 
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-top: 24px;
-    }
+.small {
+  font-size: clamp(12px, 2.5vw, 24px);
+  letter-spacing: 4px;
+}
 
-    .card {
-      width: 100%;
-      max-width: 330px;
-      height: 190px;
-      margin: 0 auto;
-      perspective: 900px;
-      cursor: pointer;
-      animation: digital-glitch-soft 6s infinite;
-    }
+.medium {
+  font-size: clamp(20px, 5vw, 58px);
+  margin-top: 18px;
+}
 
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.7s ease;
-      transform-style: preserve-3d;
-    }
+.huge {
+  font-size: clamp(38px, 10vw, 130px);
+  line-height: 1;
+}
 
-    .card.flipped .card-inner {
-      transform: rotateY(180deg);
-    }
+/* ГЛИТЧ-ТЕКСТ */
+.glitch {
+  position: relative;
+  display: inline-block;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+  animation: base-shake 0.07s steps(2) infinite;
+}
 
-    .card-front,
-    .card-back {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      border-radius: 24px;
-      backface-visibility: hidden;
-      font-size: 16px;
-      line-height: 1.35;
-    }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
 
-    .card-front {
-      background: rgba(255, 255, 255, 0.035);
-      border: 3px solid rgba(170, 255, 0, 0.55);
-      color: #d8ff9e;
-    }
+.glitch::before {
+  color: #ff003c;
+  text-shadow: 0 0 18px #ff003c;
+  animation:
+    slice-a 0.09s steps(3) infinite,
+    shift-a 0.05s steps(2) infinite;
+}
 
-    .card-back {
-      background: rgba(255, 0, 128, 0.08);
-      border: 3px solid rgba(255, 47, 143, 0.65);
-      color: #ffd6e8;
-      transform: rotateY(180deg);
-    }
+.glitch::after {
+  color: #00fff0;
+  text-shadow: 0 0 18px #00fff0;
+  animation:
+    slice-b 0.07s steps(3) infinite,
+    shift-b 0.04s steps(2) infinite;
+}
 
-    .game {
-      margin-top: 55px;
-    }
+@keyframes base-shake {
+  0% { transform: translate(0, 0) skewX(0deg); }
+  25% { transform: translate(-4px, 3px) skewX(-5deg); }
+  50% { transform: translate(4px, -3px) skewX(4deg); }
+  75% { transform: translate(-3px, -4px) skewX(-3deg); }
+  100% { transform: translate(3px, 4px) skewX(5deg); }
+}
 
-    .game-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 22px;
-      align-items: start;
-    }
+@keyframes slice-a {
+  0% {
+    clip-path: inset(0 0 74% 0);
+    transform: translate(-24px, -7px) skewX(-28deg);
+    opacity: 1;
+  }
+  20% {
+    clip-path: inset(16% 0 50% 0);
+    transform: translate(28px, 6px) skewX(24deg);
+    opacity: 0.8;
+  }
+  40% {
+    clip-path: inset(44% 0 18% 0);
+    transform: translate(-32px, -5px) skewX(-32deg);
+    opacity: 1;
+  }
+  60% {
+    clip-path: inset(62% 0 4% 0);
+    transform: translate(26px, 8px) skewX(26deg);
+    opacity: 0.65;
+  }
+  80% {
+    clip-path: inset(6% 0 66% 0);
+    transform: translate(-28px, -8px) skewX(-24deg);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(32% 0 36% 0);
+    transform: translate(30px, 5px) skewX(30deg);
+    opacity: 0.75;
+  }
+}
 
-    .game-column {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+@keyframes slice-b {
+  0% {
+    clip-path: inset(68% 0 0 0);
+    transform: translate(26px, 7px) skewX(28deg);
+    opacity: 1;
+  }
+  20% {
+    clip-path: inset(30% 0 26% 0);
+    transform: translate(-28px, -6px) skewX(-26deg);
+    opacity: 0.7;
+  }
+  40% {
+    clip-path: inset(8% 0 64% 0);
+    transform: translate(32px, -7px) skewX(32deg);
+    opacity: 1;
+  }
+  60% {
+    clip-path: inset(52% 0 10% 0);
+    transform: translate(-26px, 8px) skewX(-28deg);
+    opacity: 0.6;
+  }
+  80% {
+    clip-path: inset(20% 0 46% 0);
+    transform: translate(28px, -5px) skewX(24deg);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(56% 0 6% 0);
+    transform: translate(-30px, 6px) skewX(-30deg);
+    opacity: 0.8;
+  }
+}
 
-    .game-button {
-      width: 100%;
-      padding: 16px 12px;
-      font-family: inherit;
-      font-size: 16px;
-      line-height: 1.25;
-      color: #d8d8d8;
-      background: rgba(255, 255, 255, 0.03);
-      border: 3px solid rgba(255, 255, 255, 0.16);
-      border-radius: 22px;
-      cursor: pointer;
-      transition: 0.25s;
-      animation: digital-glitch-soft 5s infinite;
-    }
+@keyframes shift-a {
+  0% { margin-left: -12px; }
+  50% { margin-left: 14px; }
+  100% { margin-left: -8px; }
+}
 
-    .game-button.selected {
-      color: #ffffff;
-      border-color: #b6ff5c;
-      box-shadow: 0 0 20px rgba(170, 255, 0, 0.35);
-    }
+@keyframes shift-b {
+  0% { margin-left: 13px; }
+  50% { margin-left: -15px; }
+  100% { margin-left: 9px; }
+}
 
-    .game-button.matched {
-      color: #ffd6e8;
-      border-color: #ff2f8f;
-      background: rgba(255, 0, 128, 0.09);
-      box-shadow: 0 0 22px rgba(255, 47, 143, 0.35);
-      pointer-events: none;
-    }
-
-    .game-counter {
-      margin-top: 20px;
-      font-size: 15px;
-      color: #b6ff5c;
-    }
-
-    .sound {
-      margin-top: 40px;
-    }
-
-    .final {
-      margin-top: 55px;
-    }
-
-    .final-text {
-      margin-top: 14px;
-      font-size: 16px;
-      color: #f2f2f2;
-    }
-
-    .telegram {
-      display: inline-block;
-      margin-top: 22px;
-      padding: 18px 34px;
-      border-radius: 26px;
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 17px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #06060a;
-      background: #b6ff5c;
-      border: 3px solid #b6ff5c;
-      box-shadow: 0 0 24px rgba(170, 255, 0, 0.45);
-    }
-
-    .note {
-      margin-top: 16px;
-      font-size: 12px;
-      color: #7d7d7d;
-    }
-
-    @keyframes sky-move {
-      0% {
-        background-position:
-          0 0,
-          0 0,
-          0 0,
-          0 0,
-          40px 60px,
-          80px 20px;
-      }
-
-      100% {
-        background-position:
-          0 0,
-          0 0,
-          0 0,
-          0 -180px,
-          -220px 60px,
-          420px 20px;
-      }
-    }
-
-    @keyframes fog-move {
-      0% {
-        transform: translate(-3%, -2%) scale(1.05);
-        opacity: 0.55;
-      }
-
-      50% {
-        transform: translate(2%, 1%) scale(1.12);
-        opacity: 0.85;
-      }
-
-      100% {
-        transform: translate(4%, -3%) scale(1.08);
-        opacity: 0.6;
-      }
-    }
-
-    @keyframes stars-twinkle {
-      0% {
-        opacity: 0.25;
-      }
-
-      35% {
-        opacity: 0.75;
-      }
-
-      60% {
-        opacity: 0.35;
-      }
-
-      100% {
-        opacity: 0.8;
-      }
-    }
-
-    @keyframes glitch-lines {
-      0%, 62%, 100% {
-        opacity: 0.25;
-        transform: translateY(0);
-      }
-
-      64% {
-        opacity: 0.85;
-        transform: translateY(-5px);
-      }
-
-      67% {
-        opacity: 0.35;
-        transform: translateY(4px);
-      }
-
-      70% {
-        opacity: 0.75;
-        transform: translateY(-3px);
-      }
-
-      74% {
-        opacity: 0.25;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes digital-glitch {
-      0%, 66%, 100% {
-        opacity: 1;
-        transform: translate(0, 0);
-        filter: none;
-        text-shadow:
-          2px 0 rgba(255, 0, 128, 0.55),
-          -2px 0 rgba(170, 255, 0, 0.4);
-      }
-
-      68% {
-        opacity: 0.7;
-        transform: translate(-4px, 1px) skewX(-7deg);
-        filter: contrast(125%);
-        text-shadow:
-          4px 0 rgba(255, 255, 255, 0.5),
-          -4px 0 rgba(255, 255, 255, 0.3);
-      }
-
-      70% {
-        opacity: 0.2;
-        transform: translate(5px, -2px) skewX(9deg);
-        filter: blur(0.5px) contrast(140%);
-      }
-
-      72% {
-        opacity: 1;
-        transform: translate(-3px, 1px) skewX(-4deg);
-        filter: none;
-        text-shadow:
-          -5px 0 rgba(255, 255, 255, 0.55),
-          5px 0 rgba(255, 255, 255, 0.35);
-      }
-
-      74% {
-        opacity: 0.45;
-        transform: translate(3px, 0) skewX(6deg);
-        filter: blur(0.35px);
-      }
-
-      77% {
-        opacity: 1;
-        transform: translate(0, 0);
-        filter: none;
-      }
-    }
-
-    @keyframes digital-glitch-soft {
-      0%, 72%, 100% {
-        opacity: 1;
-        transform: translate(0, 0);
-        filter: none;
-      }
-
-      74% {
-        opacity: 0.55;
-        transform: translate(-2px, 1px) skewX(-3deg);
-        filter: blur(0.3px);
-      }
-
-      77% {
-        opacity: 0.9;
-        transform: translate(2px, -1px) skewX(4deg);
-        filter: blur(0.2px);
-      }
-
-      80% {
-        opacity: 0.25;
-        transform: translate(-1px, 0) skewX(-2deg);
-        filter: blur(0.45px);
-      }
-
-      83% {
-        opacity: 1;
-        transform: translate(0, 0);
-        filter: none;
-      }
-    }
-  </style>
+@media (max-width: 600px) {
+  .site { padding: 24px 12px; }
+  .hero { margin-bottom: 40px; }
+  .content { margin-bottom: 40px; }
+  .tiny { letter-spacing: 3px; }
+  .small { letter-spacing: 2px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="stars"></div>
 
-  <section class="section visible start">
-    <h1>притяжение</h1>
+<div class="noise"></div>
+<div class="scanlines"></div>
+<div class="flash"></div>
+<div class="vignette"></div>
 
-    <p>
-      иногда одна песня остаётся с тобой не потому, что она просто понравилась,
-      а потому, что с ней связаны моменты, которые невозможно повторить.
+<main class="site">
+
+  <header class="hero">
+    <p class="glitch tiny" data-text="SYSTEM // ONLINE">
+      SYSTEM // ONLINE
     </p>
 
-    <button class="start-button" onclick="openStory()">
-      начать
-    </button>
-  </section>
+    <h1 class="glitch huge" data-text="СИГНАЛ ПОТЕРЯН">
+      СИГНАЛ ПОТЕРЯН
+    </h1>
 
-  <section id="story" class="section hidden">
-    <h2>смотри, что у меня есть</h2>
+    <h2 class="glitch medium" data-text="ОШИБКА СИСТЕМЫ">
+      ОШИБКА СИСТЕМЫ
+    </h2>
 
-    <div class="photos">
-      <img class="photo" src="photo1.jpg" alt="наше фото">
-      <img class="photo" src="photo2.jpg" alt="наше фото">
-      <img class="photo" src="photo3.jpg" alt="наше фото">
-    </div>
-
-    <h2>маленькие подсказки</h2>
-
-    <div class="cards">
-      <div class="card" onclick="flipCard(this)">
-        <div class="card-inner">
-          <div class="card-front">нажми, чтобы открыть</div>
-          <div class="card-back">сначала песня не зацепила. потом всё изменилось.</div>
-        </div>
-      </div>
-
-      <div class="card" onclick="flipCard(this)">
-        <div class="card-inner">
-          <div class="card-front">ещё одна подсказка</div>
-          <div class="card-back">на концерте эта песня стала чем-то личным.</div>
-        </div>
-      </div>
-
-      <div class="card" onclick="flipCard(this)">
-        <div class="card-inner">
-          <div class="card-front">последняя подсказка</div>
-          <div class="card-back">иногда стоит просто довериться моменту.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="game">
-      <h2>собери строки</h2>
-
-      <p>
-        нажми на начало фразы, затем на её продолжение.
-      </p>
-
-      <div class="game-counter" id="gameCounter">
-        собрано 0 из 6
-      </div>
-
-      <div class="game-board">
-        <div class="game-column">
-          <button class="game-button left" data-pair="1" onclick="chooseLeft(this)">
-            [СТРОКА 1 — НАЧАЛО]
-          </button>
-
-          <button class="game-button left" data-pair="2" onclick="chooseLeft(this)">
-            [СТРОКА 2 — НАЧАЛО]
-          </button>
-
-          <button class="game-button left" data-pair="3" onclick="chooseLeft(this)">
-            [СТРОКА 3 — НАЧАЛО]
-          </button>
-
-          <button class="game-button left" data-pair="4" onclick="chooseLeft(this)">
-            [СТРОКА 4 — НАЧАЛО]
-          </button>
-
-          <button class="game-button left" data-pair="5" onclick="chooseLeft(this)">
-            [СТРОКА 5 — НАЧАЛО]
-          </button>
-
-          <button class="game-button left" data-pair="6" onclick="chooseLeft(this)">
-            [СТРОКА 6 — НАЧАЛО]
-          </button>
-        </div>
-
-        <div class="game-column">
-          <button class="game-button right" data-pair="4" onclick="chooseRight(this)">
-            [СТРОКА 4 — ПРОДОЛЖЕНИЕ]
-          </button>
-
-          <button class="game-button right" data-pair="6" onclick="chooseRight(this)">
-            [СТРОКА 6 — ПРОДОЛЖЕНИЕ]
-          </button>
-
-          <button class="game-button right" data-pair="1" onclick="chooseRight(this)">
-            [СТРОКА 1 — ПРОДОЛЖЕНИЕ]
-          </button>
-
-          <button class="game-button right" data-pair="3" onclick="chooseRight(this)">
-            [СТРОКА 3 — ПРОДОЛЖЕНИЕ]
-          </button>
-
-          <button class="game-button right" data-pair="5" onclick="chooseRight(this)">
-            [СТРОКА 5 — ПРОДОЛЖЕНИЕ]
-          </button>
-
-          <button class="game-button right" data-pair="2" onclick="chooseRight(this)">
-            [СТРОКА 2 — ПРОДОЛЖЕНИЕ]
-          </button>
-        </div>
-      </div>
-
-      <div class="sound">
-        <button class="sound-button hidden" id="finalButton" onclick="openFinal()">
-          открыть подарок
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="final" class="section hidden">
-    <h2>открыть подарок</h2>
-
-    <p class="final-text">
-      кое-что уже ждёт тебя в telegram.
+    <p class="glitch small" data-text="ПОМЕХИ // 404 // НЕТ СВЯЗИ">
+      ПОМЕХИ // 404 // НЕТ СВЯЗИ
     </p>
+  </header>
 
-    <a class="telegram" href="https://t.me/ТВОЙ_ТЕЛЕГРАМ">
-      открыть telegram
-    </a>
+  <section class="content">
+    <h3 class="glitch medium" data-text="МОЙ РАЗДЕЛ">
+      МОЙ РАЗДЕЛ
+    </h3>
 
-    <p class="note">
-      сайт сделан специально для тебя.
+    <p class="glitch small" data-text="ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ">
+      ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ
     </p>
   </section>
 
-  <script>
-    let selectedLeft = null;
-    let matchedPairs = 0;
+  <footer class="footer">
+    <p class="glitch tiny" data-text="© 2026 // GLITCH SITE">
+      © 2026 // GLITCH SITE
+    </p>
+  </footer>
 
-    function openStory() {
-      const story = document.getElementById("story");
-      story.classList.remove("hidden");
+</main>
 
-      setTimeout(() => {
-        story.classList.add("visible");
-        story.scrollIntoView({ behavior: "smooth" });
-      }, 50);
+<script>
+const glitchItems = document.querySelectorAll(".glitch");
+
+const symbols = "▓▒░█@#$%&*!?/\\|<>{}[]01";
+
+function randomText(text) {
+  return text
+    .split("")
+    .map(char => {
+      if (char === " ") return " ";
+
+      return Math.random() < 0.35
+        ? symbols[Math.floor(Math.random() * symbols.length)]
+        : char;
+    })
+    .join("");
+}
+
+function hardcoreGlitch() {
+  glitchItems.forEach(item => {
+    const original = item.dataset.text;
+
+    item.dataset.text = randomText(original);
+
+    const intensity = 10 + Math.random() * 34;
+
+    item.style.transform = `
+      translate(
+        ${(Math.random() - 0.5) * intensity}px,
+        ${(Math.random() - 0.5) * intensity}px
+      )
+      skewX(${(Math.random() - 0.5) * 45}deg)
+      scale(${0.9 + Math.random() * 0.25})
+    `;
+
+    item.style.filter = `
+      blur(${Math.random() * 4}px)
+      contrast(${1 + Math.random() * 3.5})
+      hue-rotate(${Math.random() * 360}deg)
+    `;
+
+    if (Math.random() < 0.25) {
+      item.style.transform += " rotate(180deg)";
     }
 
-    function flipCard(card) {
-      card.classList.toggle("flipped");
-    }
+    setTimeout(() => {
+      item.dataset.text = original;
+      item.style.transform = "";
+      item.style.filter = "";
+    }, 25 + Math.random() * 80);
+  });
+}
 
-    function chooseLeft(button) {
-      if (button.classList.contains("matched")) {
-        return;
-      }
+setInterval(hardcoreGlitch, 100);
 
-      document.querySelectorAll(".game-button.left").forEach(item => {
-        item.classList.remove("selected");
-      });
+document.addEventListener("click", () => {
+  for (let i = 0; i < 14; i++) {
+    setTimeout(hardcoreGlitch, i * 20);
+  }
+});
+</script>
 
-      button.classList.add("selected");
-      selectedLeft = button;
-    }
-
-    function chooseRight(button) {
-      if (button.classList.contains("matched") || !selectedLeft) {
-        return;
-      }
-
-      const leftPair = selectedLeft.dataset.pair;
-      const rightPair = button.dataset.pair;
-
-      if (leftPair === rightPair) {
-        selectedLeft.classList.remove("selected");
-        selectedLeft.classList.add("matched");
-        button.classList.add("matched");
-
-        matchedPairs++;
-        document.getElementById("gameCounter").textContent =
-          "собрано " + matchedPairs + " из 6";
-
-        selectedLeft = null;
-
-        if (matchedPairs === 6) {
-          const finalButton = document.getElementById("finalButton");
-          finalButton.classList.remove("hidden");
-
-          setTimeout(() => {
-            finalButton.scrollIntoView({ behavior: "smooth", block: "center" });
-          }, 300);
-        }
-      } else {
-        selectedLeft.classList.remove("selected");
-        selectedLeft = null;
-      }
-    }
-
-    function openFinal() {
-      const final = document.getElementById("final");
-      final.classList.remove("hidden");
-
-      setTimeout(() => {
-        final.classList.add("visible");
-        final.scrollIntoView({ behavior: "smooth" });
-      }, 50);
-    }
-  </script>
 </body>
 </html>
